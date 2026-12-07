@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>Minan Syakur | Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #070b18;
+      --panel: rgba(17, 25, 48, .66);
+      --line: rgba(174, 195, 255, .14);
+      --text: #f4f7ff;
+      --muted: #9ca9c7;
+      --blue: #73a7ff;
+      --cyan: #70e1f5;
+      --purple: #a88bff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(60, 91, 180, .18), transparent 35%),
+        radial-gradient(ellipse at 90% 45%, rgba(90, 65, 170, .13), transparent 35%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255,255,255,.7) .7px, transparent .7px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; }
+    .glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: .22;
+      pointer-events: none;
+      z-index: -1;
+      animation: drift 13s ease-in-out infinite alternate;
+    }
+    .glow.one { background: #367bff; top: 8%; left: -170px; }
+    .glow.two { background: #875dff; right: -170px; bottom: 5%; animation-delay: -5s; }
+    @keyframes drift { to { transform: translate(70px, 55px) scale(1.18); } }
+
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px max(7%, calc((100% - 1160px)/2));
+      background: rgba(7, 11, 24, .72);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      backdrop-filter: blur(18px);
+    }
+    .logo {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700; letter-spacing: 1px; font-size: 20px;
+    }
+    .logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 13px;
+      transition: color .25s ease;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .hero {
+      width: min(1100px, 86%);
+      min-height: 83vh;
+      margin: auto;
+      display: grid; grid-template-columns: .85fr 1.15fr;
+      align-items: center; gap: 90px;
+      padding: 80px 0 90px;
+    }
+    .photo-wrap { position: relative; width: min(310px, 75vw); aspect-ratio: 1; margin: auto; }
+    .photo-ring {
+      position: absolute; inset: -13px; border-radius: 50%;
+      border: 1px solid rgba(112,225,245,.5);
+      box-shadow: 0 0 35px rgba(90,160,255,.17), inset 0 0 25px rgba(90,160,255,.08);
+      animation: spin 18s linear infinite;
+    }
+    .photo-ring::before, .photo-ring::after {
+      content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 18px var(--cyan);
+    }
+    .photo-ring::before { top: 12%; right: 14%; }
+    .photo-ring::after { bottom: 12%; left: 14%; background: var(--purple); box-shadow: 0 0 18px var(--purple); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .profile {
+      width: 100%; height: 100%; padding: 8px; border-radius: 50%;
+      background: linear-gradient(145deg, rgba(112,225,245,.9), rgba(168,139,255,.8), rgba(112,225,245,.2));
+      box-shadow: 0 20px 70px rgba(50,115,255,.22);
+      animation: float 5s ease-in-out infinite;
+    }
+    .profile img {
+      display: block; width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; border: 5px solid #0b1225;
+      background: #121b32;
+    }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--cyan); letter-spacing: 2.4px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--cyan); }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+    .hero h1 { font-size: clamp(42px, 6vw, 68px); line-height: 1.06; margin: 20px 0; letter-spacing: -2px; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-copy { max-width: 550px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .typing { color: #d8e3ff; min-height: 26px; margin-top: 12px; font-size: 14px; }
+    .typing span { color: var(--cyan); border-right: 2px solid var(--cyan); padding-right: 4px; animation: blink .8s steps(2) infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 21px;
+      border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .btn.primary { color: #08101e; background: linear-gradient(100deg, var(--cyan), #8caeff); box-shadow: 0 8px 28px rgba(94,183,255,.22); }
+    .btn.secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.035); }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(94,183,255,.2); }
+
+    section { width: min(1050px, 86%); margin: auto; padding: 78px 0; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading .eyebrow { justify-content: center; }
+    .section-heading h2 { font-size: clamp(30px, 4vw, 42px); margin-top: 12px; }
+    .section-heading h2 span { color: var(--cyan); }
+    .bio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(23,34,63,.78), rgba(13,20,39,.62));
+      border: 1px solid var(--line); border-radius: 19px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 15px 45px rgba(0,0,0,.12);
+    }
+
+    /* BIODATA: efek neon, cahaya berjalan, ikon bergerak, dan hover 3D */
+    .bio-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 22px 20px;
+      min-height: 125px;
+      transition: transform .4s ease, border-color .4s ease,
+                  background .4s ease, box-shadow .4s ease;
+    }
+    .bio-item:hover {
+      transform: translateY(-10px) scale(1.04);
+      border-color: rgba(112,225,245,.85);
+      background: linear-gradient(145deg, rgba(28,49,83,.95), rgba(20,31,59,.9));
+      box-shadow: 0 0 12px rgba(112,225,245,.5),
+                  0 0 30px rgba(112,225,245,.25),
+                  0 15px 35px rgba(0,0,0,.3);
+    }
+    .bio-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent,
+                  rgba(255,255,255,.18), transparent);
+      transition: left .7s ease;
+      pointer-events: none;
+    }
+    .bio-item:hover::before { left: 150%; }
+    .bio-item i {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 17px;
+      margin-bottom: 15px;
+      transition: transform .4s ease, color .4s ease, filter .4s ease;
+    }
+    .bio-item:hover i {
+      transform: scale(1.4) rotate(12deg);
+      color: var(--purple);
+      filter: drop-shadow(0 0 8px var(--cyan));
+    }
+    .bio-item small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+    .bio-item p {
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      transition: color .3s ease, letter-spacing .3s ease;
+    }
+    .bio-item:hover p { color: var(--cyan); letter-spacing: .4px; }
+
+    .about { max-width: 820px; margin: auto; padding: 35px 40px; text-align: center; color: #b8c4df; line-height: 2; font-size: 14px; }
+    .quote { display: block; margin-top: 20px; color: var(--cyan); font-family: "Space Grotesk", sans-serif; font-size: 18px; font-weight: 700; }
+
+    .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 17px; }
+    .social-card {
+      width: 190px; padding: 25px 18px; text-align: center; text-decoration: none;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .social-card i { font-size: 28px; margin-bottom: 13px; color: var(--cyan); }
+    .social-card p { font-weight: 700; font-size: 14px; }
+    .social-card small { display: block; color: var(--muted); font-size: 11px; margin-top: 5px; }
+    .social-card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(112,225,245,.55); box-shadow: 0 15px 35px rgba(52,125,255,.14); }
+    .social-text { text-align: center; color: var(--muted); margin-top: 28px; font-size: 12px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 28px 15px; text-align: center; color: var(--muted); font-size: 12px; line-height: 2; }
+    footer span { color: var(--cyan); font-weight: 700; }
+    .back-top {
+      position: fixed; right: 22px; bottom: 22px; width: 43px; height: 43px;
+      display: grid; place-items: center; border-radius: 50%; text-decoration: none;
+      color: #07101e; background: var(--cyan); box-shadow: 0 5px 22px rgba(112,225,245,.25);
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: .3s; z-index: 10;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 45px; text-align: center; padding-top: 65px; }
+      .hero .eyebrow { justify-content: center; }
+      .hero-copy { margin: auto; }
+      .hero-actions { justify-content: center; }
+      .bio-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      nav { padding: 16px 6%; }
+      .logo { font-size: 17px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 11px; }
+      .hero, section { width: 88%; }
+      .hero { min-height: auto; padding: 65px 0 55px; }
+      .photo-wrap { width: 220px; }
+      .hero h1 { letter-spacing: -1.4px; }
+      .hero-copy { font-size: 13px; }
+      .bio-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .bio-item { padding: 17px 14px; min-height: 115px; }
+      .bio-item p { font-size: 12px; }
+      .about { padding: 25px 20px; font-size: 13px; }
+      .social-card { width: 145px; padding: 22px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <nav>
+    <a class="logo" href="#home" style="text-decoration:none">WELCOME<span> BOSSS</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#biodata">Biodata</a>
+      <a href="#about">About</a>
+      <a href="#sosmed">Social</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="photo-wrap reveal">
+        <div class="photo-ring"></div>
+        <div class="profile">
+          <!-- Simpan foto dengan nama foto.jpg di folder yang sama dengan index.html -->
+          <img src="foto.jpg" alt="Foto Minan Syakur">
+        </div>
+      </div>
+
+      <div class="hero-text reveal">
+        <div class="eyebrow">Welcome to my space</div>
+        <h1>Hello, I'm<br><span>Minan Syakur</span></h1>
+        <p class="hero-copy">
+          Selamat datang di website pribadi saya. Saya adalah seorang pelajar SMA Miftahul Anwar
+          yang selalu ingin belajar, berkembang, dan menjadi pribadi yang lebih baik.
+        </p>
+        <div class="typing">I'm <span id="typing-text">a student</span></div>
+        <div class="hero-actions">
+          <a href="#biodata" class="btn primary">Explore Profile <i class="fas fa-arrow-right"></i></a>
+          <a href="#sosmed" class="btn secondary"><i class="fas fa-paper-plane"></i> Connect with me</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="biodata">
+      <div class="section-heading reveal">
+        <div class="eyebrow">A little about me</div>
+        <h2>My <span>Biodata</span></h2>
+      </div>
+      <div class="bio-grid">
+        <div class="bio-item glass-card reveal"><i class="fas fa-user"></i><small>Nama Lengkap</small><p>Minan Syakur</p></div>
+        <div class="bio-item glass-card reveal"><i class="fas fa-calendar-days"></i><small>Tanggal Lahir</small><p>24 November 2008</p></div>
+        <div class="bio-item glass-card reveal"><i class="fas fa-location-dot"></i><small>Tempat Lahir</small><p>Pamekasan</p></div>
+        <div class="bio-item glass-card reveal"><i class="fas fa-venus-mars"></i><small>Jenis Kelamin</small><p>Laki-laki</p></div>
+        <div class="bio-item glass-card reveal"><i class="fas fa-school"></i><small>Sekolah</small><p>SMA Miftahul Anwar</p></div>
+        <div class="bio-item glass-card reveal"><i class="fas fa-book-open"></i><small>Kelas</small><p>XII IPS</p></div>
+        <div class="bio-item glass-card reveal"><i class="fas fa-heart"></i><small>Hobi</small><p>Selayaknya LAKI-LAKI</p></div>
+        <div class="bio-item glass-card reveal"><i class="fas fa-star"></i><small>Cita-cita</small><p>Belum diisi</p></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading reveal">
+        <div class="eyebrow">Get to know me</div>
+        <h2>About <span>Me</span></h2>
+      </div>
+      <div class="about glass-card reveal">
+        Halo semuanya! 👋 Perkenalkan, nama saya Minan Syakur. Saya merupakan siswa SMA Miftahul Anwar kelas XII IPS.
+        <br><br>
+        Saya percaya bahwa kesuksesan tidak datang dengan sendirinya, tetapi membutuhkan usaha, doa, kesabaran, dan kerja keras.
+        <span class="quote">“Dream big, work hard, stay humble.”</span>
+      </div>
+    </section>
+
+    <section id="sosmed">
+      <div class="section-heading reveal">
+        <div class="eyebrow">Let's stay connected</div>
+        <h2>My <span>Social Media</span></h2>
+      </div>
+      <div class="social">
+        <a class="social-card glass-card reveal" href="https://www.tiktok.com/@nangz_pants" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-tiktok"></i><p>TikTok</p><small>@nangz_pants</small>
+        </a>
+        <a class="social-card glass-card reveal" href="https://www.instagram.com/wlee_88" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i><p>Instagram</p><small>@wlee_88</small>
+        </a>
+        <a class="social-card glass-card reveal" href="https://wa.me/6285726636533" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp"></i><p>WhatsApp</p><small>Chat me</small>
+        </a>
+      </div>
+      <p class="social-text reveal">Thank you for visiting my personal website ✦</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Designed with <span>♥</span> by <span>MINAN SYAKUR</span></p>
+    <p>© 2026 | Personal Website</p>
+    <p>Keep Learning, Keep Growing.</p>
+  </footer>
+
+  <a href="#home" class="back-top" id="backTop" aria-label="Kembali ke atas"><i class="fas fa-arrow-up"></i></a>
+
+  <script>
+    // Efek teks berganti otomatis
+    const words = ["a student", "a dreamer", "always learning"];
+    const typing = document.getElementById("typing-text");
+    let wordIndex = 0, charIndex = 0, deleting = false;
+
+    function typeEffect() {
+      const word = words[wordIndex];
+      typing.textContent = word.slice(0, charIndex);
+      if (!deleting && charIndex < word.length) {
+        charIndex++;
+        setTimeout(typeEffect, 105);
+      } else if (deleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeEffect, 55);
+      } else {
+        deleting = !deleting;
+        if (!deleting) wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(typeEffect, 850);
+      }
+    }
+    typeEffect();
+
+    // Efek muncul perlahan ketika halaman digulir
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    // Tombol kembali ke atas
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 400);
+    });
+  </script>
+</body>
+</html>
